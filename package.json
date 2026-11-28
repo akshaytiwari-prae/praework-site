@@ -1,0 +1,10 @@
+{
+  "name": "praeworks-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PraeWorks website with enquiry form backend (MySQL + SMTP) on Netlify Functions",
+  "dependencies": {
+    "mysql2": "^3.11.0",
+    "nodemailer": "^6.9.15"
+  }
+}
