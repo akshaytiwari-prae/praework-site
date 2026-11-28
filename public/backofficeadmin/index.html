@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PraeWorks Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600;800&display=swap">
+<style>
+:root{--ink:#171717;--paper:#fff;--soft:#F7F4EE;--beige:#E8DFD2;--grey:#77736D;--rule:rgba(23,23,23,.14);--ok:#2e7d4f;--err:#c0392b}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--ink);font:400 15px/1.55 'Manrope',Arial,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header.top{background:var(--ink);color:#fff;padding:18px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand b{font-weight:800;font-size:19px;letter-spacing:-.03em}
+.brand small{display:block;font-size:8px;letter-spacing:.2em;color:#a49a8d;margin-top:4px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs button{all:unset;cursor:pointer;padding:9px 15px;border:1px solid rgba(255,255,255,.3);border-radius:99px;font-size:13px;font-weight:600}
+nav.tabs button.on,nav.tabs button:hover{background:#fff;color:var(--ink);border-color:#fff}
+main{padding:32px 0 64px}
+.card{background:var(--paper);border:1px solid var(--rule);padding:24px}
+h1{font:400 clamp(28px,4vw,44px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+h2{font-size:19px;letter-spacing:-.02em;margin:0 0 14px}
+p.sub{color:var(--grey);margin:0 0 24px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+label{display:grid;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--grey)}
+input,textarea,select{font:400 15px 'Manrope',Arial,sans-serif;border:1px solid rgba(23,23,23,.3);background:#fff;padding:10px 12px;width:100%;border-radius:0;color:var(--ink)}
+textarea{min-height:110px;resize:vertical;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ink);outline-offset:0}
+.btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:11px 20px;font:600 13px 'Manrope',Arial,sans-serif}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.o{background:transparent;color:var(--ink)}
+.btn.o:hover{background:var(--ink);color:#fff}
+.btn.danger{background:#fff;color:var(--err);border-color:var(--err)}
+.btn.danger:hover{background:var(--err);color:#fff}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.hidden{display:none!important}
+.note{font-size:12px;color:var(--grey);margin:0}
+.err{color:var(--err);font-size:12.5px;min-height:16px}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;padding:12px 18px;font-size:13px;opacity:0;transform:translateY(10px);transition:.3s;z-index:50;max-width:340px}
+.toast.show{opacity:1;transform:none}
+.toast.bad{background:var(--err)}
+.login{max-width:420px;margin:8vh auto 0}
+.leads{display:grid;gap:12px}
+.lead{background:#fff;border:1px solid var(--rule);padding:18px}
+.lead h3{margin:0;font-size:16px}
+.lead .meta{font-size:12px;color:var(--grey);margin:2px 0 10px}
+.lead .svc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lead .svc span{border:1px solid var(--rule);padding:3px 9px;border-radius:99px;font-size:11.5px}
+.lead p{margin:8px 0 0;white-space:pre-wrap;font-size:14px;color:#3a3835}
+.list{display:grid;gap:10px}
+.post{display:flex;justify-content:space-between;gap:14px;align-items:center;background:#fff;border:1px solid var(--rule);padding:14px 18px}
+.post b{display:block;font-size:15px}
+.post small{color:var(--grey);font-size:12px}
+.pill{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid var(--rule)}
+.pill.published{background:var(--ok);color:#fff;border-color:var(--ok)}
+.editor{border-top:2px solid var(--ink);margin-top:24px;padding-top:24px}
+.empty{padding:30px;text-align:center;color:var(--grey);background:#fff;border:1px dashed var(--rule)}
+@media(max-width:720px){.g2{grid-template-columns:1fr}.post{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/backofficeadmin/" style="text-decoration:none"><b>PraeWorks.</b><small>BACK OFFICE</small></a>
+  <nav class="tabs hidden" id="tabs">
+    <button data-tab="leads" class="on">Leads</button>
+    <button data-tab="posts">Journal</button>
+    <button data-tab="settings">Settings</button>
+    <a href="/" target="_blank" style="padding:9px 15px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.3);border-radius:99px">View site ↗</a>
+    <button id="logout">Sign out</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <!-- Login -->
+  <section id="view-login" class="login card">
+    <h1>Admin sign in</h1>
+    <p class="sub">Manage enquiries, journal posts and site settings.</p>
+    <form id="login-form" class="grid">
+      <label>Password<input type="password" name="password" autocomplete="current-password" required autofocus></label>
+      <p class="err" id="login-err"></p>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <!-- Leads -->
+  <section id="view-leads" class="hidden">
+    <div class="row spread" style="margin-bottom:18px">
+      <div><h1>Enquiries</h1><p class="sub">Every contact form submission, newest first.</p></div>
+      <input id="lead-search" placeholder="Search name, email, company…" style="max-width:280px">
+    </div>
+    <div class="leads" id="leads"><div class="empty">Loading…</div></div>
+  </section>
+
+  <!-- Posts -->
+  <section id="view-posts" class="hidden">
+    <div class="row spread" style="margin-bottom:18px">
+      <div><h1>Journal</h1><p class="sub">Write and publish articles. Content accepts HTML.</p></div>
+      <button class="btn" id="new-post">New article</button>
+    </div>
+    <div class="list" id="posts"><div class="empty">Loading…</div></div>
+
+    <form id="post-form" class="card editor hidden">
+      <div class="row spread" style="margin-bottom:16px">
+        <h2 id="post-form-title">New article</h2>
+        <button type="button" class="btn o" id="cancel-post">Close</button>
+      </div>
+      <input type="hidden" name="id">
+      <div class="grid g2">
+        <label>Title<input name="title" required maxlength="255"></label>
+        <label>Slug <span class="note">(auto if blank)</span><input name="slug" maxlength="200"></label>
+        <label>Category<input name="category" maxlength="120" placeholder="Shopify · Conversion"></label>
+        <label>Cover image URL<input name="cover_image" maxlength="500" placeholder="https://…"></label>
+        <label>Status<select name="status"><option value="draft">Draft</option><option value="published">Published</option></select></label>
+        <label>Publish date<input name="published_at" type="datetime-local"></label>
+        <label>Meta title<input name="meta_title" maxlength="255"></label>
+        <label>Meta description<input name="meta_description" maxlength="320"></label>
+      </div>
+      <label style="margin-top:14px">Excerpt<textarea name="excerpt" style="min-height:70px"></textarea></label>
+      <label style="margin-top:14px">Content (HTML)<textarea name="content" required style="min-height:320px"></textarea></label>
+      <p class="err" id="post-err"></p>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" type="submit">Save article</button>
+        <button class="btn danger hidden" type="button" id="delete-post">Delete</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Settings -->
+  <section id="view-settings" class="hidden">
+    <h1>Settings</h1>
+    <p class="sub">Stored in <code>website_settings</code>. Changes apply immediately, no deploy needed.</p>
+    <form id="settings-form" class="grid">
+      <div class="card grid g2">
+        <label>Notification email<input name="notification_email" type="email" required></label>
+        <label>Contact email shown on site<input name="contact_email" type="email" required></label>
+        <label>From email<input name="from_email" type="email" required></label>
+        <label>From name<input name="from_name"></label>
+        <label>Subject template <span class="note">({name}, {company}, {email})</span><input name="mail_subject"></label>
+        <label>Minimum services required<input name="min_services" type="number" min="1" max="20"></label>
+      </div>
+
+      <div class="card grid">
+        <label>Service options <span class="note">(one per line)</span><textarea name="services" style="min-height:170px"></textarea></label>
+        <label>Based in<input name="based_in"></label>
+        <label>Response time<input name="response_time"></label>
+        <label class="row" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)">
+          <input type="checkbox" name="auto_reply_enabled" style="width:auto"> Send a thank-you email to the visitor
+        </label>
+        <div class="grid g2">
+          <label>Auto-reply subject<input name="auto_reply_subject"></label>
+          <label>Auto-reply body <span class="note">({name} is replaced)</span><textarea name="auto_reply_body" style="min-height:110px"></textarea></label>
+        </div>
+      </div>
+
+      <div class="card grid g2">
+        <label>SMTP host <span class="note">(blank = PHP mail)</span><input name="smtp_host" placeholder="smtp.yourhost.com"></label>
+        <label>SMTP port<input name="smtp_port" type="number"></label>
+        <label>Encryption<select name="smtp_secure"><option value="ssl">SSL (465)</option><option value="tls">STARTTLS (587)</option><option value="none">None</option></select></label>
+        <label>SMTP user<input name="smtp_user" autocomplete="off"></label>
+        <label>SMTP password <span class="note" id="smtp-pass-note"></span><input name="smtp_pass" type="password" autocomplete="new-password"></label>
+        <label>New admin password <span class="note">(blank = unchanged)</span><input name="new_password" type="password" autocomplete="new-password"></label>
+      </div>
+
+      <p class="err" id="settings-err"></p>
+      <div><button class="btn" type="submit">Save settings</button></div>
+    </form>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const state = { csrf: '', leads: [], posts: [], settings: null, editing: 0 };
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function toast(message, bad = false) {
+  const el = $('#toast');
+  el.textContent = message;
+  el.className = 'toast show' + (bad ? ' bad' : '');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => (el.className = 'toast'), 3200);
+}
+
+async function api(path, options = {}) {
+  const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+  if (state.csrf) headers['X-CSRF-Token'] = state.csrf;
+  const res = await fetch('/api/admin/' + path, { credentials: 'same-origin', ...options, headers });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    if (res.status === 401) showLogin();
+    const error = new Error(data.error || 'Request failed');
+    error.data = data;
+    throw error;
+  }
+  return data;
+}
+
+function showLogin() {
+  $('#view-login').classList.remove('hidden');
+  $('#tabs').classList.add('hidden');
+  ['leads', 'posts', 'settings'].forEach((v) => $('#view-' + v).classList.add('hidden'));
+}
+
+function showApp() {
+  $('#view-login').classList.add('hidden');
+  $('#tabs').classList.remove('hidden');
+  switchTab('leads');
+}
+
+function switchTab(tab) {
+  $$('#tabs [data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
+  ['leads', 'posts', 'settings'].forEach((v) => $('#view-' + v).classList.toggle('hidden', v !== tab));
+  if (tab === 'leads') loadLeads();
+  if (tab === 'posts') loadPosts();
+  if (tab === 'settings') loadSettings();
+}
+
+/* ---------------- leads ---------------- */
+async function loadLeads() {
+  const box = $('#leads');
+  box.innerHTML = '<div class="empty">Loading…</div>';
+  try {
+    state.leads = (await api('leads.php')).leads;
+    renderLeads();
+  } catch (e) {
+    box.innerHTML = '<div class="empty">Could not load enquiries.</div>';
+  }
+}
+
+function renderLeads() {
+  const q = ($('#lead-search').value || '').toLowerCase();
+  const rows = state.leads.filter((l) => !q || [l.name, l.email, l.company, l.services, l.project_details].join(' ').toLowerCase().includes(q));
+  const box = $('#leads');
+  if (!rows.length) {
+    box.innerHTML = '<div class="empty">No enquiries yet.</div>';
+    return;
+  }
+  box.innerHTML = rows.map((l) => `
+    <article class="lead">
+      <div class="row spread">
+        <div>
+          <h3>${esc(l.name)}${l.company ? ' · ' + esc(l.company) : ''}</h3>
+          <p class="meta"><a href="mailto:${esc(l.email)}">${esc(l.email)}</a> · ${esc(l.created_at)}</p>
+        </div>
+        <button class="btn danger" data-del-lead="${l.id}">Delete</button>
+      </div>
+      <div class="svc">${String(l.services || '').split(',').map((s) => `<span>${esc(s.trim())}</span>`).join('')}</div>
+      ${l.other_service ? `<p class="meta">Other: ${esc(l.other_service)}</p>` : ''}
+      <p>${esc(l.project_details)}</p>
+    </article>`).join('');
+}
+
+/* ---------------- posts ---------------- */
+async function loadPosts() {
+  const box = $('#posts');
+  box.innerHTML = '<div class="empty">Loading…</div>';
+  try {
+    state.posts = (await api('posts.php')).posts;
+    renderPosts();
+  } catch (e) {
+    box.innerHTML = '<div class="empty">Could not load articles.</div>';
+  }
+}
+
+function renderPosts() {
+  const box = $('#posts');
+  if (!state.posts.length) {
+    box.innerHTML = '<div class="empty">No articles yet. Create your first one.</div>';
+    return;
+  }
+  box.innerHTML = state.posts.map((p) => `
+    <div class="post">
+      <div>
+        <b>${esc(p.title)}</b>
+        <small>${esc(p.category || 'Uncategorised')} · /blog/${esc(p.slug)} · ${esc(p.published_at || p.created_at || '')}</small>
+      </div>
+      <div class="row">
+        <span class="pill ${p.status}">${esc(p.status)}</span>
+        <button class="btn o" data-edit-post="${p.id}">Edit</button>
+      </div>
+    </div>`).join('');
+}
+
+function fillPostForm(post) {
+  const f = $('#post-form');
+  f.reset();
+  state.editing = post ? post.id : 0;
+  $('#post-form-title').textContent = post ? 'Edit article' : 'New article';
+  $('#delete-post').classList.toggle('hidden', !post);
+  if (post) {
+    ['id', 'title', 'slug', 'category', 'excerpt', 'content', 'cover_image', 'meta_title', 'meta_description', 'status', 'published_at'].forEach((k) => {
+      if (f.elements[k]) f.elements[k].value = post[k] ?? '';
+    });
+    if (f.elements.published_at && post.published_at) {
+      f.elements.published_at.value = String(post.published_at).replace(' ', 'T').slice(0, 16);
+    }
+  }
+  f.classList.remove('hidden');
+  f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ---------------- settings ---------------- */
+async function loadSettings() {
+  try {
+    const { settings } = await api('settings.php');
+    state.settings = settings;
+    const f = $('#settings-form');
+    Object.entries(settings).forEach(([k, v]) => {
+      const el = f.elements[k];
+      if (!el) return;
+      if (k === 'services') el.value = Array.isArray(v) ? v.join('\n') : v;
+      else if (el.type === 'checkbox') el.checked = String(v) === '1';
+      else el.value = v ?? '';
+    });
+    $('#smtp-pass-note').textContent = settings.smtp_pass_set ? '(saved — leave blank to keep)' : '(not set)';
+  } catch (e) {
+    toast('Could not load settings', true);
+  }
+}
+
+/* ---------------- events ---------------- */
+$('#login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  const err = $('#login-err');
+  err.textContent = '';
+  btn.disabled = true;
+  try {
+    const data = await api('login.php', { method: 'POST', body: JSON.stringify({ password: e.target.password.value }) });
+    state.csrf = data.csrf;
+    e.target.reset();
+    showApp();
+  } catch (ex) {
+    err.textContent = ex.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('#logout').addEventListener('click', async () => {
+  try { await api('logout.php', { method: 'POST' }); } catch (e) {}
+  state.csrf = '';
+  showLogin();
+});
+
+$$('#tabs [data-tab]').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+$('#lead-search').addEventListener('input', renderLeads);
+
+document.addEventListener('click', async (e) => {
+  const del = e.target.closest('[data-del-lead]');
+  if (del) {
+    if (!confirm('Delete this enquiry?')) return;
+    await api('leads.php?id=' + del.dataset.delLead, { method: 'DELETE' });
+    state.leads = state.leads.filter((l) => String(l.id) !== del.dataset.delLead);
+    renderLeads();
+    toast('Enquiry deleted');
+  }
+
+  const edit = e.target.closest('[data-edit-post]');
+  if (edit) {
+    try {
+      const { post } = await api('posts.php?id=' + edit.dataset.editPost);
+      fillPostForm(post);
+    } catch (err) { toast(err.message, true); }
+  }
+});
+
+$('#new-post').addEventListener('click', () => fillPostForm(null));
+$('#cancel-post').addEventListener('click', () => $('#post-form').classList.add('hidden'));
+
+$('#post-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const err = $('#post-err');
+  err.textContent = '';
+  const payload = {};
+  new FormData(f).forEach((v, k) => (payload[k] = v));
+  payload.id = state.editing;
+  try {
+    await api('posts.php', { method: 'POST', body: JSON.stringify(payload) });
+    toast('Article saved');
+    f.classList.add('hidden');
+    loadPosts();
+  } catch (ex) {
+    err.textContent = ex.data?.errors ? Object.values(ex.data.errors).join(' ') : ex.message;
+  }
+});
+
+$('#delete-post').addEventListener('click', async () => {
+  if (!state.editing || !confirm('Delete this article?')) return;
+  await api('posts.php?id=' + state.editing, { method: 'DELETE' });
+  toast('Article deleted');
+  $('#post-form').classList.add('hidden');
+  loadPosts();
+});
+
+$('#settings-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const err = $('#settings-err');
+  err.textContent = '';
+  const settings = {};
+  ['notification_email', 'contact_email', 'from_email', 'from_name', 'mail_subject', 'auto_reply_subject', 'auto_reply_body', 'min_services', 'based_in', 'response_time', 'smtp_host', 'smtp_port', 'smtp_secure', 'smtp_user', 'smtp_pass'].forEach((k) => {
+    if (f.elements[k]) settings[k] = f.elements[k].value;
+  });
+  settings.auto_reply_enabled = f.elements.auto_reply_enabled.checked;
+  settings.services = f.elements.services.value.split('\n').map((s) => s.trim()).filter(Boolean);
+  const payload = { settings };
+  if (f.elements.new_password.value) payload.new_password = f.elements.new_password.value;
+  try {
+    await api('settings.php', { method: 'POST', body: JSON.stringify(payload) });
+    f.elements.new_password.value = '';
+    f.elements.smtp_pass.value = '';
+    toast('Settings saved');
+    loadSettings();
+  } catch (ex) {
+    err.textContent = ex.data?.errors ? Object.values(ex.data.errors).join(' ') : ex.message;
+  }
+});
+
+/* ---------------- boot ---------------- */
+(async function init() {
+  try {
+    const s = await api('session.php');
+    state.csrf = s.csrf;
+    if (s.authenticated) showApp();
+    else showLogin();
+  } catch (e) {
+    showLogin();
+  }
+})();
+</script>
+</body>
+</html>

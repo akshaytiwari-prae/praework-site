@@ -8,7 +8,7 @@
 <meta property="og:title" content="PraeWorks | Shopify, Design &amp; Growth Agency for Global Brands">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"PraeWorks","url":"https://www.praeworks.com/","email":"info@praeworks.com","foundingDate":"2020","slogan":"Design. Development. Digital Growth.","description":"Remote-first Shopify, web design and digital growth studio serving ecommerce brands and agencies internationally.","address":{"@type":"PostalAddress","addressLocality":"Jaipur","addressRegion":"Rajasthan","addressCountry":"IN"},"areaServed":["United Kingdom","United States","United Arab Emirates","Italy","Spain","India","Europe"],"knowsAbout":["Shopify development","Ecommerce design","Brand identity","SEO","Performance marketing","AI agents","SaaS product design"]}</script>
 <style>
 :root{--ink:#171717;--paper:#FFFFFF;--beige:#E8DFD2;--taupe:#A49A8D;--grey:#77736D;--rule:rgba(23,23,23,.16);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',Arial,sans-serif;--soft:#F7F4EE;--forest:#1F2D26;--m:clamp(20px,7vw,96px)}
@@ -60,7 +60,7 @@ nav ul a{text-decoration:none;position:relative}nav ul a:after{content:"";positi
 /* contact */
 .ct{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);margin-top:12px}
 .ct h2{font:400 clamp(44px,6.4vw,96px)/1 var(--serif);letter-spacing:-.02em}.ct h2 em{font-style:italic}
-.info{margin-top:40px;display:grid;gap:18px;font-size:15px;color:var(--taupe)}.info b{display:block;color:var(--paper);font-weight:500;font-size:17px}
+.info{margin-top:40px;display:grid;gap:18px;font-size:15px;color:var(--taupe)}.info b{display:block;color:var(--ink);font-weight:500;font-size:17px}
 form{display:grid;gap:22px}
 label{display:grid;gap:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe);font-weight:600}
 input,textarea{all:unset;box-sizing:border-box;border-bottom:1px solid rgba(247,244,238,.3);padding:10px 0;color:var(--paper);font:400 17px var(--sans);letter-spacing:0;text-transform:none;transition:border-color .3s}
@@ -171,6 +171,243 @@ form .btn{justify-self:start}
 .rule .ct .btn:hover{background:transparent;color:var(--ink)}
 .dk input::placeholder,.dk textarea::placeholder{color:rgba(247,244,238,.45)}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}.fst{margin:.8rem 0 0;font-size:.95rem;min-height:1.2em}.fst.ok{color:#2e9e5b}.fst.err{color:#d6453d}
+/* unified lead form */
+.lead-form fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:10px}
+.lead-form legend{padding:0;margin:0 0 8px;font:600 12px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--taupe)}
+.lead-form legend em{font-style:normal;letter-spacing:0;text-transform:none;color:var(--grey);font-weight:500}
+.lead-form .fe{display:block;font:500 12.5px/1.3 var(--sans);letter-spacing:0;text-transform:none;color:#d6453d;margin-top:2px}
+.lead-form .fe:empty{display:none}
+.lead-form [aria-invalid=true]{border-color:#d6453d!important}
+.lead-form .ch button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.rule .ct .lead-form legend{color:var(--grey)}
+.rule .ct .lead-form .fe{color:#b52d24}
+
+/* editorial banners */
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(70% 62% at 86% 14%,rgba(164,154,141,.26),transparent 68%),linear-gradient(180deg,#FAF7F1 0%,#FFFFFF 78%);z-index:-2}
+.hero:after{content:"";position:absolute;right:-14vw;top:8%;width:min(46vw,560px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 200deg,#E8DFD2,#1F2D26 28%,#A49A8D 55%,#E8DFD2 80%,#1F2D26);opacity:.14;filter:blur(2px);z-index:-1}
+.announce{display:inline-flex;align-items:center;gap:12px;margin:0 0 30px;padding:8px 16px;border:1px solid rgba(31,45,38,.16);border-radius:99px;background:rgba(255,255,255,.72);font:600 11.5px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.announce .dot{width:7px;height:7px;border-radius:50%;background:#2E9E5B;box-shadow:0 0 0 4px rgba(46,158,91,.14)}
+.announce a{text-decoration:none;border-bottom:1px solid rgba(31,45,38,.45);padding-bottom:1px}
+.announce a:hover{border-color:var(--forest)}
+.hero h1 em{color:var(--forest)}
+.hero .btn:not(.o){background:linear-gradient(135deg,#1F2D26,#31493C);border-color:transparent}
+.hero .btn:not(.o):hover{background:transparent;color:var(--ink);border-color:var(--ink)}
+.hero .btn.o{background:transparent;color:var(--ink);border-color:rgba(23,23,23,.5)}
+.hero .btn.o:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.hero .hmeta{border-top:1px solid var(--rule)}
+.cl.banner{background:var(--forest);border:0;color:#fff;padding:30px 0 34px}
+.cl.banner .lbl{color:#9DB4A5}
+.cl.banner div{color:#fff}
+.cl.banner span:after{background:#9DB4A5}
+@media(max-width:600px){.announce{font-size:10px;letter-spacing:.03em;padding:7px 12px;gap:8px}.hero:after{right:-40vw;top:4%;width:90vw}}
+
+/* why praeworks */
+.why{background:linear-gradient(180deg,#FCFAF6,#FFF)}
+.why-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:end;margin-top:clamp(40px,6vw,72px)}
+.why-eyebrow{display:flex;align-items:center;gap:12px;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:18px}
+.why-eyebrow:before{content:"";width:34px;height:1px;background:var(--forest)}
+.why h2{font:600 clamp(30px,4.2vw,56px)/1.08 var(--sans);letter-spacing:-.03em;margin:0}
+.why h2 em{font:400 italic clamp(30px,4.2vw,56px)/1.08 var(--serif);color:var(--forest)}
+.why-intro p{max-width:440px;margin:0 0 6px;color:var(--grey);font-size:16px;border-left:1px solid var(--rule);padding-left:24px}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(48px,6vw,72px)}
+.why-card{position:relative;background:#fff;border:1px solid var(--rule);padding:32px 30px 34px;min-height:290px;display:flex;flex-direction:column;transition:transform .35s,border-color .35s,box-shadow .35s}
+.why-card:before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;background:linear-gradient(90deg,var(--forest),var(--taupe));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.why-card:hover{transform:translateY(-5px);border-color:rgba(31,45,38,.45);box-shadow:0 18px 40px rgba(23,23,23,.07)}
+.why-card:hover:before{transform:scaleX(1)}
+.why-num{font:600 11px var(--sans);letter-spacing:.16em;color:var(--taupe)}
+.why-icon{width:44px;height:44px;display:grid;place-items:center;margin:26px 0 22px;background:var(--soft);border:1px solid var(--rule);color:var(--forest)}
+.why-icon svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.5;fill:none}
+.why-card h3{font:600 21px/1.2 var(--sans);letter-spacing:-.02em;margin:0 0 10px}
+.why-card p{margin:0;color:var(--grey);font-size:15px}
+.why-card:after{content:"";margin-top:auto;padding-top:24px;border-bottom:1px solid var(--rule)}
+@media(max-width:1000px){.why-head{grid-template-columns:1fr;align-items:start}.why-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.why-grid{grid-template-columns:1fr}.why-intro p{border-left:0;padding-left:0}.why-card{min-height:0}}
+
+/* ---- studio craft system ---- */
+:root{--ink:#0E1512;--paper:#F7F6F2;--beige:#E4E0D6;--taupe:#8B857A;--grey:#6D6A63;--rule:rgba(14,21,18,.16);--serif:'Instrument Serif',Georgia,serif;--sans:'Space Grotesk',Arial,sans-serif;--mono:'DM Mono',ui-monospace,monospace;--soft:#EFEDE6;--forest:#102A20;--accent:#C9F24B;--deep:#0A1B14}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.62 var(--sans)}
+.lbl,.why-eyebrow,.why-num,.status,.hmeta,.info span,.lead-form legend,.tabs button,.ch button{font-family:var(--mono)}
+.logo b{font-weight:700}
+.logo b:after{content:"";display:inline-block;width:7px;height:7px;margin-left:7px;background:var(--accent);vertical-align:middle;transform:translateY(-2px)}
+nav ul a:after{background:var(--accent);height:2px;bottom:-5px}
+nav ul a[aria-current=page]:after{background:var(--accent)}
+.btn{background:var(--forest);border-color:var(--forest);color:#fff;padding:14px 20px;font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;gap:12px;transition:background .35s,color .35s,border-color .35s,transform .35s}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--deep)}
+.btn:active{transform:translateY(1px)}
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:calc(72px + clamp(56px,9vw,130px)) 0 0}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(rgba(16,42,32,.075) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(90deg,transparent,#000 42%,#000)}
+.hero:after{content:"";position:absolute;right:-8vw;top:13%;width:min(42vw,500px);aspect-ratio:1;z-index:-2;border:1px solid rgba(16,42,32,.12);border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 57px,rgba(16,42,32,.08) 58px 59px)}
+.scan{position:absolute;right:-8vw;top:13%;width:min(42vw,500px);aspect-ratio:1;z-index:-1;pointer-events:none}
+.scan:before{content:"";position:absolute;inset:14%;border:1px solid rgba(16,42,32,.1);border-radius:50%}
+.scan:after{content:"";position:absolute;left:50%;top:0;width:1px;height:50%;background:linear-gradient(var(--accent),transparent);transform-origin:50% 100%;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes heroIn{to{opacity:1;transform:none}}
+.hero .rv{opacity:0;transform:translateY(26px);animation:heroIn .95s cubic-bezier(.16,1,.3,1) forwards}
+.hero .rv:nth-child(2){animation-delay:.06s}.hero .rv:nth-child(3){animation-delay:.12s}.hero .rv:nth-child(4){animation-delay:.2s}.hero .rv:nth-child(5){animation-delay:.28s}.hero .rv:nth-child(6){animation-delay:.36s}
+.hero h1{font:400 clamp(52px,9.2vw,140px)/.92 var(--serif);letter-spacing:-.035em;max-width:1120px;margin:24px 0 30px}
+.hero h1 em{font-style:italic;color:var(--forest)}
+.hero p{max-width:600px;font-size:clamp(16px,1.5vw,19px);color:var(--grey)}
+.status{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:620px;margin:0 0 clamp(28px,4vw,46px);padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font:500 10px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--grey)}
+.status .live{display:flex;align-items:center;gap:10px;color:var(--forest)}
+.status .dot{width:6px;height:6px;background:var(--accent);box-shadow:0 0 0 3px rgba(201,242,75,.22);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(201,242,75,0)}}
+.status .coords{color:var(--taupe)}
+.status a{color:inherit;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px}
+.status a:hover{color:var(--forest)}
+.hero .btn:not(.o){background:var(--forest);border-color:var(--forest);color:#fff}
+.hero .btn:not(.o):hover{background:var(--accent);border-color:var(--accent);color:var(--deep)}
+.hero .btn.o{background:transparent;color:var(--ink);border-color:var(--ink)}
+.hero .btn.o:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hmeta{margin-top:clamp(48px,7vw,90px);border-top:1px solid var(--ink)}
+.hmeta div{position:relative;padding:18px 20px 22px 0;font:500 11px/1.55 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--grey);border-right:1px solid var(--rule)}
+.hmeta div:last-child{border-right:0}
+.hmeta b{display:block;font:inherit;color:var(--forest);margin-bottom:6px}
+.hmeta div:before{content:"";position:absolute;left:0;top:-1px;width:18px;height:2px;background:var(--accent);opacity:0;transition:opacity .35s}
+.hmeta div:hover:before{opacity:1}
+/* client band */
+.cl.banner{background:var(--forest);border:0;color:#fff;padding:22px 0 28px}
+.cl.banner .lbl{color:#9DB4A5;font-family:var(--mono);letter-spacing:.14em}
+.cl.banner div{color:#fff;gap:56px;animation-duration:48s;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cl.banner span{gap:56px}
+.cl.banner span:after{width:4px;height:4px;border-radius:0;background:var(--accent)}
+/* statement */
+.st{font:400 clamp(32px,5vw,72px)/1.1 var(--serif);letter-spacing:-.025em;max-width:1180px}
+.st span{opacity:.22;transition:opacity .45s,color .45s}
+.st span.on{opacity:1}
+.st span.on:last-child{color:var(--forest)}
+/* principles */
+.why{background:var(--paper);border-top:1px solid var(--rule)}
+.why-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,80px);align-items:end;margin-top:clamp(36px,5vw,64px)}
+.why-eyebrow{font-family:var(--mono);letter-spacing:.14em;color:var(--grey)}
+.why-eyebrow:before{width:28px;height:2px;background:var(--accent)}
+.why h2{font:400 clamp(40px,5.6vw,78px)/1.02 var(--serif);letter-spacing:-.03em;margin:0}
+.why h2 em{font-style:italic;color:var(--forest)}
+.why-intro p{max-width:420px;margin:0 0 6px;color:var(--grey);font-size:15px;border-left:2px solid var(--accent);padding-left:22px}
+.principles{margin-top:clamp(46px,6vw,76px);border-top:1px solid var(--ink)}
+.principle{display:grid;grid-template-columns:80px minmax(0,1fr) 42px;gap:20px;align-items:start;padding:30px 8px 34px 0;border-bottom:1px solid var(--rule);transition:background .4s,padding-left .4s}
+.principle:nth-child(2){padding-left:clamp(0px,4vw,64px)}
+.principle:nth-child(3){padding-left:clamp(0px,8vw,128px)}
+.principle:hover{background:linear-gradient(90deg,rgba(16,42,32,.05),transparent);padding-left:clamp(0px,4vw,64px)}
+.principle:hover:nth-child(2){padding-left:clamp(0px,8vw,128px)}
+.principle:hover:nth-child(3){padding-left:clamp(0px,12vw,192px)}
+.pi{font:500 12px var(--mono);letter-spacing:.12em;color:var(--taupe);padding-top:8px;transition:color .4s}
+.principle:hover .pi{color:var(--forest)}
+.pt h3{font:500 clamp(24px,2.6vw,34px)/1.12 var(--sans);letter-spacing:-.03em;margin:0 0 10px}
+.pt p{margin:0;max-width:620px;color:var(--grey);font-size:15px}
+.parrow{justify-self:end;font:400 24px/1 var(--serif);color:var(--forest);opacity:0;transform:translate(-8px,8px);transition:opacity .4s,transform .4s}
+.principle:hover .parrow{opacity:1;transform:none}
+/* telemetry */
+.telemetry{background:var(--forest);color:#fff;border-top:0}
+.telemetry .lbl{color:#9DB4A5;font-family:var(--mono)}
+.telemetry h2{color:#fff;font:400 clamp(30px,4vw,54px)/1.08 var(--serif);letter-spacing:-.025em;max-width:820px;margin-top:16px}
+.telemetry .nums{border-top-color:rgba(255,255,255,.3);margin-top:clamp(40px,5vw,64px)}
+.telemetry .nums div{border-right:1px solid rgba(255,255,255,.14);padding:28px 24px 6px 0}
+.telemetry .nums div:last-child{border-right:0}
+.telemetry .nums b{color:var(--accent);font:400 clamp(56px,6.6vw,104px)/1 var(--serif)}
+.telemetry .nums span{color:#c9d6cd;font:400 12px/1.55 var(--mono);letter-spacing:.02em;margin-top:18px}
+.telemetry .nums div:before{content:"";display:block;width:34px;height:2px;background:var(--accent)}
+/* stories */
+.sc{border-color:var(--ink);transition:transform .45s,box-shadow .45s}
+.sc:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(14,21,18,.1)}
+.fr:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 60%,rgba(16,42,32,.22));opacity:0;transition:opacity .4s}
+.sc:hover .fr:before{opacity:1}
+.fr:after{content:"READ CASE ↗";position:absolute;right:14px;bottom:14px;z-index:2;padding:9px 12px;background:var(--accent);color:var(--forest);font:500 9.5px var(--mono);letter-spacing:.12em;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.sc:hover .fr:after{opacity:1;transform:none}
+/* services */
+.tabs button{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-color:var(--rule);padding:10px 16px}
+.tabs button.on,.tabs button:hover{background:var(--forest);border-color:var(--forest);color:#fff}
+.tabs button.on{box-shadow:inset 0 -2px 0 var(--accent)}
+.sv div:hover h3{color:var(--forest)}
+.sv div[data-d="AI Agents"] small,.sv div[data-d="SaaS"] small{color:var(--accent)}
+/* highlight */
+.fo{background:var(--forest);background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px}
+.fo .btn{background:var(--accent);color:var(--forest);border-color:var(--accent)}
+.fo .btn:hover{background:transparent;color:var(--accent)}
+/* compare + process */
+.cp div:last-child{background:var(--forest);border-top:2px solid var(--accent)}
+.pr div{position:relative;transition:background .4s}
+.pr div:before{content:"";position:absolute;left:0;top:28px;width:0;height:2px;background:var(--accent);transition:width .4s}
+.pr div:hover{background:linear-gradient(90deg,rgba(16,42,32,.04),transparent)}
+.pr div:hover:before{width:40px}
+.pr .n{font-family:var(--mono);font-size:12px;color:var(--taupe)}
+/* about */
+.g4 .card{border:0;border-top:1px solid var(--ink);padding:22px 0 0;background:transparent}
+.g4 .card:hover{background:transparent;border-color:var(--ink);transform:none}
+.g4 .card b{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.g4 .card p{color:var(--grey);font-size:14px}
+/* journal */
+.g3 .card{position:relative}
+.g3 .card:after{content:"↗";position:absolute;right:24px;top:26px;font:400 22px/1 var(--serif);color:var(--forest);opacity:0;transform:translate(-6px,6px);transition:.4s}
+.g3 .card:hover:after{opacity:1;transform:none}
+/* faq */
+.fq{counter-reset:faq;border-top:0}
+.fq>div{position:relative;padding-left:58px;border-top:1px solid var(--ink)}
+.fq>div:before{counter-increment:faq;content:counter(faq,decimal-leading-zero);position:absolute;left:0;top:27px;font:500 10px var(--mono);letter-spacing:.1em;color:var(--taupe)}
+.fq button{font:500 clamp(17px,1.7vw,21px)/1.3 var(--sans);letter-spacing:-.02em;padding:24px 0}
+.fq button:after{content:"+";font:400 24px/1 var(--serif);color:var(--forest)}
+/* info rows: legible on light and dark */
+.info{color:var(--grey)}
+.dk .info{color:#9DB4A5}
+.rule .ct .info b{color:var(--ink)}
+/* dark contact */
+.dk{background-color:var(--deep);background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+.dk .lbl{color:#9DB4A5;font-family:var(--mono)}
+.dk .rule{border-color:rgba(255,255,255,.16)}
+footer.dk{background-color:var(--deep)}
+.dk .ct h2{font:400 clamp(44px,6.4vw,94px)/.98 var(--serif);letter-spacing:-.03em;color:#fff}
+.dk .ct h2 em{font-style:italic;color:var(--accent)}
+.dk .info b{color:#fff}
+.dk .lead-form legend{color:#9DB4A5}
+.dk .lead-form legend em{color:#c9d6cd}
+.dk .lead-form .fe,.dk .fst.err{color:#FF9A8F}
+.dk .fst.ok{color:#9CE6B4}
+.dk .btn{background:var(--accent);color:var(--deep);border-color:var(--accent);font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.dk .btn:hover{background:transparent;color:var(--accent)}
+.ch button{font-family:var(--mono);font-size:11px;border-color:rgba(255,255,255,.4)}
+.ch button.on,.ch button:hover{background:var(--accent);color:var(--deep);border-color:var(--accent)}
+/* chapter rail */
+.chapter{position:fixed;left:20px;top:50%;z-index:15;display:flex;align-items:center;gap:14px;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--grey);opacity:0;pointer-events:none;transition:opacity .5s}
+.chapter.show{opacity:1}
+.chapter:before{content:"";width:1px;height:44px;background:var(--rule)}
+.chapter [data-ch-n]{color:var(--forest);font-weight:500}
+/* progress */
+#bar{background:var(--accent);z-index:40}
+/* ---- typography refinement: editorial, not template ---- */
+body{font:400 17px/1.72 var(--sans);letter-spacing:-.005em}
+h1,h2,.st{text-wrap:balance}
+p,li{text-wrap:pretty}
+.lbl{font:600 10.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--grey)}
+.dk .lbl,.fo .lbl,.cl.banner .lbl,.telemetry .lbl{font-family:var(--sans)}
+h2{font:400 clamp(34px,4.6vw,64px)/1.06 var(--serif);letter-spacing:-.02em;margin:0}
+h3{font-weight:500}
+.hero h1{font:400 clamp(50px,8.6vw,132px)/1.01 var(--serif);letter-spacing:-.02em;margin:24px 0 30px}
+.why h2{font:400 clamp(40px,5.4vw,76px)/1.07 var(--serif);letter-spacing:-.02em}
+.telemetry h2{font:400 clamp(32px,4vw,56px)/1.08 var(--serif);letter-spacing:-.02em}
+.ct h2,.dk .ct h2{font:400 clamp(44px,6.2vw,90px)/1.02 var(--serif);letter-spacing:-.02em}
+.st{font:400 clamp(32px,4.8vw,70px)/1.16 var(--serif);letter-spacing:-.015em}
+.btn,.dk .btn{font:600 12.5px/1 var(--sans);letter-spacing:.01em;text-transform:none;padding:15px 22px}
+.hmeta div{font:500 12px/1.6 var(--sans);letter-spacing:.01em;text-transform:none}
+.hmeta b{font-weight:600;letter-spacing:-.01em}
+.info span{font:500 12px/1.4 var(--sans);letter-spacing:.03em;text-transform:uppercase}
+.lead-form legend{font:600 12px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.tabs button{font:600 12px/1 var(--sans);letter-spacing:.02em;text-transform:none;padding:10px 17px}
+.ch button{font:500 13px/1 var(--sans);letter-spacing:0;text-transform:none}
+.why-eyebrow{font:600 10.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase}
+.card h3,.pr h3,.sv h3,.pt h3,.fo h3{font-weight:500;letter-spacing:-.02em}
+.sb h3{font:500 clamp(26px,3vw,38px)/1.1 var(--sans);letter-spacing:-.025em}
+.pi{font:500 11px var(--mono);letter-spacing:.14em}
+.status{font:500 9.5px/1.4 var(--mono);letter-spacing:.12em}
+.pr .n{font:500 13px var(--mono);letter-spacing:.08em}
+.telemetry .nums span{font:400 11.5px/1.6 var(--mono);letter-spacing:.03em}
+.fq>div:before{font:500 10px var(--mono);letter-spacing:.1em}
+.g4 .card b{font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.fr:after{font:600 9.5px var(--sans);letter-spacing:.1em}
+/* responsive + reduced motion */
+@media(max-width:1200px){.chapter{display:none}.scan,.hero:after{display:none}}
+@media(max-width:700px){.principle,.principle:nth-child(2),.principle:nth-child(3){grid-template-columns:44px minmax(0,1fr);padding-left:0}.principle:hover,.principle:hover:nth-child(2),.principle:hover:nth-child(3){padding-left:0}.parrow{display:none}.status .coords{display:none}.status{font-size:9px;letter-spacing:.06em}.hmeta div{border-right:0;border-bottom:1px solid var(--rule)}.hero h1{font-size:clamp(46px,13vw,78px)}.telemetry .nums div{border-right:0;border-bottom:1px solid rgba(255,255,255,.14)}.fq>div{padding-left:0}.fq>div:before{position:static;display:block;margin-bottom:6px}}
+@media(prefers-reduced-motion:reduce){.hero .rv,.rv{opacity:1!important;transform:none!important;animation:none!important}.st span{opacity:1!important}.scan:after,.status .dot,.cl.banner div{animation:none!important}}
 </style>
 </head>
 <body>
@@ -180,29 +417,41 @@ form .btn{justify-self:start}
   <ul><li><a href="#/">Home</a></li><li><a href="#/stories">Stories</a></li><li><a href="#/services">Services</a></li><li><a href="#/work">Clients</a></li><li><a href="#/process">Process</a></li><li><a href="#/about">About</a></li><li><a href="#/blog">Journal</a></li><li><a href="#/faq">FAQ</a></li></ul>
   <a class="btn" href="#/contact">Start a project</a>
 </div></nav>
+<div class="chapter" aria-hidden="true"><span data-ch-n>—</span><span data-ch-t>Approach</span></div>
 <div class="view" data-route="/">
 
 
 
-<header class="hero" id="top"><div class="w">
+<header class="hero" id="top"><div class="scan" aria-hidden="true"></div><div class="w">
+  <div class="status rv"><span class="live"><span class="dot"></span> Q1 2027 bookings open</span><span class="coords">Jaipur &middot; 26.9&deg;N 75.8&deg;E</span><a href="#/contact">Start a conversation</a></div>
   <div class="lbl rv">Design / Development / Digital Growth</div>
   <h1 class="rv">Thoughtful digital experiences, built with <em>clarity and care.</em></h1>
   <p class="rv">A remote-first Shopify and digital studio for agencies and ambitious ecommerce brands in the UK, US, UAE and Europe: considered design, dependable development and practical digital growth support.</p>
   <div class="cta rv"><a class="btn" href="#/contact">Start a project &rarr;</a><a class="btn o" href="#/stories">See client stories</a></div>
   <div class="hmeta rv"><div><b>Remote-first</b>Collaborative delivery, clear process</div><div><b>Jaipur, India</b>Working with brands internationally</div><div><b>Brands &amp; agencies</b>Direct projects and white-label support</div></div>
 </div></header>
-<div class="cl" aria-label="Clients" style="margin-top:clamp(56px,8vw,100px)"><span class="lbl">Brands we support, in the UK, US, UAE, India and Europe</span><div><span>Modern Casa</span><span>AJIRAH</span><span>The Contour Club</span><span>Homestrap</span><span>Italian fashion label</span><span>UAE beauty brand</span><span>UK wellness brand</span><span>UK lifestyle brand</span><span>Spanish jewellery brand</span><span>Italian furniture brand</span><span>US toy store</span><span>UK accessories brand</span><span>Modern Casa</span><span>AJIRAH</span><span>The Contour Club</span><span>Homestrap</span><span>Italian fashion label</span><span>UAE beauty brand</span><span>UK wellness brand</span><span>UK lifestyle brand</span><span>Spanish jewellery brand</span><span>Italian furniture brand</span><span>US toy store</span><span>UK accessories brand</span></div></div>
+<div class="cl banner" aria-label="Clients" style="margin-top:clamp(56px,8vw,100px)"><span class="lbl">Brands we support, in the UK, US, UAE, India and Europe</span><div><span>Modern Casa</span><span>AJIRAH</span><span>The Contour Club</span><span>Homestrap</span><span>Italian fashion label</span><span>UAE beauty brand</span><span>UK wellness brand</span><span>UK lifestyle brand</span><span>Spanish jewellery brand</span><span>Italian furniture brand</span><span>US toy store</span><span>UK accessories brand</span><span>Modern Casa</span><span>AJIRAH</span><span>The Contour Club</span><span>Homestrap</span><span>Italian fashion label</span><span>UAE beauty brand</span><span>UK wellness brand</span><span>UK lifestyle brand</span><span>Spanish jewellery brand</span><span>Italian furniture brand</span><span>US toy store</span><span>UK accessories brand</span></div></div>
 
 <section><div class="w"><div class="lbl">01 / Approach</div>
 <p class="st" id="st">We help ecommerce brands improve their Shopify storefront experience through thoughtful design and dependable development, then support the growth that follows.</p></div></section>
 
-<section class="rule"><div class="w">
-<div class="hd"><div><div class="lbl" style="margin-bottom:16px">02 / Why PraeWorks</div><h2>One partner to design,<br>build and grow.</h2></div><p>A remote-first team that plugs into your workflow, so you get considered work without managing five suppliers.</p></div>
-<div class="g3"><div class="card rv"><span class="n">01</span><h3>Senior attention</h3><p>A small team, so the people scoping your project are the people shaping it.</p></div><div class="card rv"><span class="n">02</span><h3>One team, five disciplines</h3><p>Design, development, growth, AI agents and SaaS planned together, not handed between vendors.</p></div><div class="card rv"><span class="n">03</span><h3>Clear, collaborative delivery</h3><p>Written scope, weekly updates and staging access from week one.</p></div></div>
+<section class="rule why"><div class="w">
+<div class="why-head">
+  <div>
+    <div class="why-eyebrow">02 / Why PraeWorks</div>
+    <h2>One partner to design,<br><em>build and grow.</em></h2>
+  </div>
+  <div class="why-intro"><p>A remote-first team that plugs into your workflow, so you get considered work without managing five suppliers.</p></div>
+</div>
+<div class="principles">
+  <article class="principle rv"><span class="pi">01 / SENIOR</span><div class="pt"><h3>Senior attention</h3><p>A small team, so the people scoping your project are the people shaping it.</p></div><span class="parrow" aria-hidden="true">↗</span></article>
+  <article class="principle rv"><span class="pi">02 / DISCIPLINES</span><div class="pt"><h3>One team, five disciplines</h3><p>Design, development, growth, AI agents and SaaS planned together, not handed between vendors.</p></div><span class="parrow" aria-hidden="true">↗</span></article>
+  <article class="principle rv"><span class="pi">03 / DELIVERY</span><div class="pt"><h3>Clear, collaborative delivery</h3><p>Written scope, weekly updates and staging access from week one.</p></div><span class="parrow" aria-hidden="true">↗</span></article>
+</div>
 </div></section>
 
-<section class="rule"><div class="w">
-<div class="lbl">03 / In numbers</div><h2 style="max-width:760px;margin-top:16px">Measured on each client&rsquo;s own Shopify analytics.</h2>
+<section class="rule telemetry rv"><div class="w">
+<div class="lbl">03 / In numbers</div><h2>Measured on each client&rsquo;s own Shopify analytics.</h2>
 <div class="nums">
 <div><b data-c="235" data-p="+" data-s="%">+235%</b><span>Conversion rate, Brand B<br>Jun&ndash;Jul vs Aug&ndash;Sep 2026</span></div>
 <div><b data-c="407" data-p="+" data-s="%">+407%</b><span>Daily gross sales, Brand A<br>Jun&ndash;Jul vs Aug&ndash;5 Oct 2026</span></div>
@@ -264,7 +513,7 @@ form .btn{justify-self:start}
 
 <section id="journal" class="rule"><div class="w">
 <div class="hd"><div><div class="lbl" style="margin-bottom:16px">11 / Journal</div><h2>Shopify and growth<br>insights, in plain English.</h2></div><p>Practical articles for ecommerce brands and agencies hiring internationally.</p></div>
-<div class="g3"><a class="card rv" href="#/blog/shopify-product-page-conversion" style="text-decoration:none;display:block"><span class="n">Shopify &middot; Conversion</span><h3>How we lifted a Shopify store&rsquo;s conversion rate from 0.34% to 1.14%</h3><p>Four product page changes, with the numbers behind them.</p></a></div>
+<div class="g3" id="home-journal"><p class="meta">Loading articles&hellip;</p></div>
 <p style="margin:32px 0 0"><a class="btn o" href="#/blog">All articles &rarr;</a></p>
 </div></section>
 
@@ -287,14 +536,7 @@ form .btn{justify-self:start}
     <h2 style="margin-top:20px">Let&rsquo;s build something <em>thoughtful</em> together.</h2>
     <div class="info"><div><span>Email</span><b>info@praeworks.com</b></div><div><span>Based in</span><b>Jaipur, India &middot; working internationally</b></div><div><span>Response</span><b>Within 24 hours</b></div></div>
   </div>
-  <form>
-    <label>Your name<input name="n" required></label>
-    <label>Company or brand<input name="c"></label>
-    <label>Email address<input name="e" type="email" required></label>
-    <label>What do you need?<span class="ch"><button type="button">Brand identity</button><button type="button">Ecommerce store</button><button type="button">Website</button><button type="button">Performance marketing</button><button type="button">SEO</button><button type="button">AI agents</button><button type="button">SaaS product</button><button type="button">White-label support</button><button type="button" data-o="1">Others</button></span><input class="oth" name="o" placeholder="Other: type what you need" autocomplete="off"></label>
-    <label>About the project<textarea name="m" rows="3"></textarea></label>
-    <button class="btn" type="submit">Send brief &rarr;</button>
-  </form>
+  <div data-lead-form></div>
 </div></div></section>
 
 
@@ -313,7 +555,7 @@ form .btn{justify-self:start}
 <section class="dk"><div class="w"><div class="ct">
   <div><div class="lbl">Contact</div><h2 style="margin-top:20px">Let&rsquo;s build something <em>thoughtful</em> together.</h2>
   <div class="info"><div><span>Email</span><b>info@praeworks.com</b></div><div><span>Based in</span><b>Jaipur, India &middot; working internationally</b></div><div><span>Response</span><b>Within 24 hours</b></div></div></div>
-  <form><label>Your name<input name="n" required></label><label>Company or brand<input name="c"></label><label>Email address<input name="e" type="email" required></label><label>What do you need?<span class="ch"><button type="button">Brand identity</button><button type="button">Ecommerce store</button><button type="button">Website</button><button type="button">Performance marketing</button><button type="button">SEO</button><button type="button">AI agents</button><button type="button">SaaS product</button><button type="button">White-label support</button><button type="button" data-o="1">Others</button></span><input class="oth" name="o" placeholder="Other: type what you need" autocomplete="off"></label><label>About the project<textarea name="m" rows="3"></textarea></label><button class="btn" type="submit">Send brief &rarr;</button></form>
+  <div data-lead-form></div>
 </div></div></section>
 
 
@@ -347,7 +589,7 @@ form .btn{justify-self:start}
 <section class="dk"><div class="w"><div class="ct">
   <div><div class="lbl">Contact</div><h2 style="margin-top:20px">Let&rsquo;s build something <em>thoughtful</em> together.</h2>
   <div class="info"><div><span>Email</span><b>info@praeworks.com</b></div><div><span>Based in</span><b>Jaipur, India &middot; working internationally</b></div><div><span>Response</span><b>Within 24 hours</b></div></div></div>
-  <form><label>Your name<input name="n" required></label><label>Company or brand<input name="c"></label><label>Email address<input name="e" type="email" required></label><label>What do you need?<span class="ch"><button type="button">Brand identity</button><button type="button">Ecommerce store</button><button type="button">Website</button><button type="button">Performance marketing</button><button type="button">SEO</button><button type="button">AI agents</button><button type="button">SaaS product</button><button type="button">White-label support</button><button type="button" data-o="1">Others</button></span><input class="oth" name="o" placeholder="Other: type what you need" autocomplete="off"></label><label>About the project<textarea name="m" rows="3"></textarea></label><button class="btn" type="submit">Send brief &rarr;</button></form>
+  <div data-lead-form></div>
 </div></div></section>
 
 
@@ -372,7 +614,7 @@ form .btn{justify-self:start}
 <section class="dk"><div class="w"><div class="ct">
   <div><div class="lbl">Contact</div><h2 style="margin-top:20px">Let&rsquo;s build something <em>thoughtful</em> together.</h2>
   <div class="info"><div><span>Email</span><b>info@praeworks.com</b></div><div><span>Based in</span><b>Jaipur, India &middot; working internationally</b></div><div><span>Response</span><b>Within 24 hours</b></div></div></div>
-  <form><label>Your name<input name="n" required></label><label>Company or brand<input name="c"></label><label>Email address<input name="e" type="email" required></label><label>What do you need?<span class="ch"><button type="button">Brand identity</button><button type="button">Ecommerce store</button><button type="button">Website</button><button type="button">Performance marketing</button><button type="button">SEO</button><button type="button">AI agents</button><button type="button">SaaS product</button><button type="button">White-label support</button><button type="button" data-o="1">Others</button></span><input class="oth" name="o" placeholder="Other: type what you need" autocomplete="off"></label><label>About the project<textarea name="m" rows="3"></textarea></label><button class="btn" type="submit">Send brief &rarr;</button></form>
+  <div data-lead-form></div>
 </div></div></section>
 
 
@@ -391,7 +633,7 @@ form .btn{justify-self:start}
 <section class="dk"><div class="w"><div class="ct">
   <div><div class="lbl">Contact</div><h2 style="margin-top:20px">Let&rsquo;s build something <em>thoughtful</em> together.</h2>
   <div class="info"><div><span>Email</span><b>info@praeworks.com</b></div><div><span>Based in</span><b>Jaipur, India &middot; working internationally</b></div><div><span>Response</span><b>Within 24 hours</b></div></div></div>
-  <form><label>Your name<input name="n" required></label><label>Company or brand<input name="c"></label><label>Email address<input name="e" type="email" required></label><label>What do you need?<span class="ch"><button type="button">Brand identity</button><button type="button">Ecommerce store</button><button type="button">Website</button><button type="button">Performance marketing</button><button type="button">SEO</button><button type="button">AI agents</button><button type="button">SaaS product</button><button type="button">White-label support</button><button type="button" data-o="1">Others</button></span><input class="oth" name="o" placeholder="Other: type what you need" autocomplete="off"></label><label>About the project<textarea name="m" rows="3"></textarea></label><button class="btn" type="submit">Send brief &rarr;</button></form>
+  <div data-lead-form></div>
 </div></div></section>
 
 
@@ -407,7 +649,7 @@ form .btn{justify-self:start}
 <section class="dk"><div class="w"><div class="ct">
   <div><div class="lbl">Contact</div><h2 style="margin-top:20px">Let&rsquo;s build something <em>thoughtful</em> together.</h2>
   <div class="info"><div><span>Email</span><b>info@praeworks.com</b></div><div><span>Based in</span><b>Jaipur, India &middot; working internationally</b></div><div><span>Response</span><b>Within 24 hours</b></div></div></div>
-  <form><label>Your name<input name="n" required></label><label>Company or brand<input name="c"></label><label>Email address<input name="e" type="email" required></label><label>What do you need?<span class="ch"><button type="button">Brand identity</button><button type="button">Ecommerce store</button><button type="button">Website</button><button type="button">Performance marketing</button><button type="button">SEO</button><button type="button">AI agents</button><button type="button">SaaS product</button><button type="button">White-label support</button><button type="button" data-o="1">Others</button></span><input class="oth" name="o" placeholder="Other: type what you need" autocomplete="off"></label><label>About the project<textarea name="m" rows="3"></textarea></label><button class="btn" type="submit">Send brief &rarr;</button></form>
+  <div data-lead-form></div>
 </div></div></section>
 
 
@@ -427,7 +669,7 @@ form .btn{justify-self:start}
 <section class="dk"><div class="w"><div class="ct">
   <div><div class="lbl">Contact</div><h2 style="margin-top:20px">Let&rsquo;s build something <em>thoughtful</em> together.</h2>
   <div class="info"><div><span>Email</span><b>info@praeworks.com</b></div><div><span>Based in</span><b>Jaipur, India &middot; working internationally</b></div><div><span>Response</span><b>Within 24 hours</b></div></div></div>
-  <form><label>Your name<input name="n" required></label><label>Company or brand<input name="c"></label><label>Email address<input name="e" type="email" required></label><label>What do you need?<span class="ch"><button type="button">Brand identity</button><button type="button">Ecommerce store</button><button type="button">Website</button><button type="button">Performance marketing</button><button type="button">SEO</button><button type="button">AI agents</button><button type="button">SaaS product</button><button type="button">White-label support</button><button type="button" data-o="1">Others</button></span><input class="oth" name="o" placeholder="Other: type what you need" autocomplete="off"></label><label>About the project<textarea name="m" rows="3"></textarea></label><button class="btn" type="submit">Send brief &rarr;</button></form>
+  <div data-lead-form></div>
 </div></div></section>
 
 
@@ -436,13 +678,9 @@ form .btn{justify-self:start}
 
 <header class="hero"><div class="w"><div class="lbl rv">Contact</div><h1 class="rv">Let&rsquo;s build something<br><em>thoughtful</em> together.</h1><p class="rv">Tell us about your brand, store or product. We reply within 24 hours.</p></div></header>
 <section class="rule"><div class="w"><div class="ct">
-<div><div class="info" style="color:var(--grey)"><div><span>Email</span><b style="color:var(--ink)">info@praeworks.com</b></div><div><span>Based in</span><b style="color:var(--ink)">Jaipur, India &middot; working internationally</b></div><div><span>Response</span><b style="color:var(--ink)">Within 24 hours</b></div></div></div>
-<form><label>Your name<input name="n" required></label><label>Company or brand<input name="c"></label><label>Email address<input name="e" type="email" required></label><label>What do you need?<span class="ch"><button type="button">Brand identity</button><button type="button">Ecommerce store</button><button type="button">Website</button><button type="button">Performance marketing</button><button type="button">SEO</button><button type="button">AI agents</button><button type="button">SaaS product</button><button type="button">White-label support</button><button type="button" data-o="1">Others</button></span><input class="oth" name="o" placeholder="Other: type what you need" autocomplete="off"></label><label>About the project<textarea name="m" rows="3"></textarea></label><button class="btn" type="submit">Send brief &rarr;</button></form>
-</div></div></section>
-<section class="dk"><div class="w"><div class="ct">
-  <div><div class="lbl">Contact</div><h2 style="margin-top:20px">Let&rsquo;s build something <em>thoughtful</em> together.</h2>
-  <div class="info"><div><span>Email</span><b>info@praeworks.com</b></div><div><span>Based in</span><b>Jaipur, India &middot; working internationally</b></div><div><span>Response</span><b>Within 24 hours</b></div></div></div>
-  <form><label>Your name<input name="n" required></label><label>Company or brand<input name="c"></label><label>Email address<input name="e" type="email" required></label><label>What do you need?<span class="ch"><button type="button">Brand identity</button><button type="button">Ecommerce store</button><button type="button">Website</button><button type="button">Performance marketing</button><button type="button">SEO</button><button type="button">AI agents</button><button type="button">SaaS product</button><button type="button">White-label support</button><button type="button" data-o="1">Others</button></span><input class="oth" name="o" placeholder="Other: type what you need" autocomplete="off"></label><label>About the project<textarea name="m" rows="3"></textarea></label><button class="btn" type="submit">Send brief &rarr;</button></form>
+<div><div class="lbl">Project brief</div><h2 style="margin-top:20px">Tell us about your <em>project.</em></h2>
+<div class="info"><div><span>Email</span><b>info@praeworks.com</b></div><div><span>Based in</span><b>Jaipur, India &middot; working internationally</b></div><div><span>Response</span><b>Within 24 hours</b></div></div></div>
+<div data-lead-form></div>
 </div></div></section>
 
 
@@ -450,39 +688,243 @@ form .btn{justify-self:start}
 <div class="view" data-route="/blog">
 
 <header class="hero"><div class="w"><div class="lbl rv">Journal</div><h1 class="rv">Shopify and growth<br><em>insights.</em></h1><p class="rv">Practical articles for ecommerce brands and agencies hiring internationally.</p></div></header>
-<section class="rule"><div class="w"><div class="g3"><a class="card rv" href="#/blog/shopify-product-page-conversion" style="text-decoration:none;display:block"><span class="n">Shopify &middot; Conversion</span><h3>How we lifted a Shopify store&rsquo;s conversion rate from 0.34% to 1.14%</h3><p>Four product page changes, with the numbers behind them.</p></a></div></div></section>
+<section class="rule"><div class="w"><div class="g3" id="blog-list"><p class="meta">Loading articles&hellip;</p></div></div></section>
 <section class="dk"><div class="w"><div class="ct">
   <div><div class="lbl">Contact</div><h2 style="margin-top:20px">Let&rsquo;s build something <em>thoughtful</em> together.</h2>
   <div class="info"><div><span>Email</span><b>info@praeworks.com</b></div><div><span>Based in</span><b>Jaipur, India &middot; working internationally</b></div><div><span>Response</span><b>Within 24 hours</b></div></div></div>
-  <form><label>Your name<input name="n" required></label><label>Company or brand<input name="c"></label><label>Email address<input name="e" type="email" required></label><label>What do you need?<span class="ch"><button type="button">Brand identity</button><button type="button">Ecommerce store</button><button type="button">Website</button><button type="button">Performance marketing</button><button type="button">SEO</button><button type="button">AI agents</button><button type="button">SaaS product</button><button type="button">White-label support</button><button type="button" data-o="1">Others</button></span><input class="oth" name="o" placeholder="Other: type what you need" autocomplete="off"></label><label>About the project<textarea name="m" rows="3"></textarea></label><button class="btn" type="submit">Send brief &rarr;</button></form>
+  <div data-lead-form></div>
 </div></div></section>
 
 
 </div>
-<div class="view" data-route="/blog/shopify-product-page-conversion"><main class="art"><div class="w"><div class="col"><p class="crumb"><a href="#/">Home</a> / <a href="#/blog">Journal</a></p>
-<span class="lbl">Shopify &middot; Conversion rate optimisation</span>
-<h1>How We Lifted a Shopify Store&rsquo;s Conversion Rate from 0.34% to 1.14%</h1>
-<p class="meta">By the PraeWorks team &middot; <time datetime="2026-11-27">27 November 2026</time> &middot; 5 min read</p>
-<p>Most Shopify stores don&rsquo;t have a traffic problem first. They have a product page problem. This is what we changed on one ecommerce store, why each change mattered, and what you can copy for your own.</p>
-<div class="res"><div><b>+235%</b><span>Conversion rate (0.34% &rarr; 1.14%)</span></div><div><b>+171%</b><span>Orders</span></div><div><b>+252%</b><span>Gross sales</span></div></div>
-<p class="meta">Source: the store&rsquo;s own Shopify analytics, all channels. Jun&ndash;Jul 2026 vs Aug&ndash;Sep 2026, 61 days each. One store; your results will vary.</p>
-<h2>The starting point</h2>
-<p>The store sold nine products. Shoppers had to guess about sizing and payment options, and the product page layout changed from one item to the next. Visitors arrived, hesitated and left.</p>
-<h2>1. Make every colour its own product</h2>
-<p>Colours had been hidden inside variant dropdowns. We turned each colour into its own product, growing the catalogue from 9 to 28 without a single new style. Each colour now has its own URL, images and title, which gives search engines more pages to index and gives ads a precise page to land on.</p>
-<h2>2. Answer the sizing question before it&rsquo;s asked</h2>
-<p>We added a size chart to the product page. Fewer unanswered questions means fewer abandoned carts, and fewer returns for the wrong fit.</p>
-<h2>3. Show payment options next to the button</h2>
-<p>Payment snippets sit beside the price and add to cart button, so shoppers see flexible payment options at the moment they decide.</p>
-<h2>4. Use one layout everywhere</h2>
-<p>Image, price, options, add to cart: the same order on every product. Consistency lets returning shoppers move faster, and it makes the catalogue feel trustworthy.</p>
-<h2>A quick checklist for your store</h2>
-<ul><li>Does each colour or style have its own indexable product page?</li><li>Can a shopper find sizing information without leaving the page?</li><li>Are payment options visible before they reach checkout?</li><li>Is the product page layout identical across the catalogue?</li></ul>
-<div class="box"><h2>Want this for your store?</h2><p>We work with ecommerce brands and agencies in the UK, US, UAE and Europe. Tell us about your store and we&rsquo;ll reply within 24 hours.</p><a class="btn" href="#/contact">Start a project &rarr;</a></div></div></div></main></div>
+<div class="view" data-route="/blog-article"><main class="art"><div class="w"><div class="col" id="article-body">
+<p class="meta">Loading article&hellip;</p>
+</div></div></main></div>
 <footer class="dk"><div class="w"><div class="fl"><a href="#/">Home</a><a href="#/stories">Stories</a><a href="#/services">Services</a><a href="#/work">Clients</a><a href="#/process">Process</a><a href="#/about">About</a><a href="#/blog">Journal</a><a href="#/faq">FAQ</a><a href="#/contact">Contact</a></div><a class="logo" href="#/"><b>PraeWorks.</b><small>DESIGN. DEVELOPMENT. DIGITAL GROWTH.</small></a><span><a href="#/blog">Journal</a> &middot; &copy; 2026 PraeWorks. &middot; info@praeworks.com</span></div></footer>
+
+<template id="lead-form-tpl">
+<form class="lead-form" novalidate>
+  <label>Your name<input name="name" required minlength="2" maxlength="255" autocomplete="name"><span class="fe" data-error="name"></span></label>
+  <label>Company or brand<input name="company" maxlength="255" autocomplete="organization"></label>
+  <label>Email address<input name="email" type="email" required maxlength="255" autocomplete="email"><span class="fe" data-error="email"></span></label>
+  <fieldset>
+    <legend>What do you need? <em>Choose at least <span data-min-services>3</span></em></legend>
+    <div class="ch" data-service-options></div>
+    <input class="oth" name="other_service" placeholder="Other: type what you need" autocomplete="off" hidden>
+    <span class="fe" data-error="services"></span>
+    <span class="fe" data-error="other_service"></span>
+  </fieldset>
+  <label>About the project<textarea name="project_details" rows="3" required minlength="10" maxlength="5000"></textarea><span class="fe" data-error="project_details"></span></label>
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn" type="submit">Send brief &rarr;</button>
+  <p class="fst" role="status" aria-live="polite"></p>
+</form>
+</template>
+
 <script>
 const $=(s,r=document)=>[...r.querySelectorAll(s)];
-const ROUTES={"/": {"t": "PraeWorks | Shopify, Design & Growth Agency for Global Brands", "d": "Remote-first Shopify, web design and growth studio. Ecommerce builds, SEO, AI agents and SaaS for brands in the UK, US, UAE and Europe."}, "/stories": {"t": "Client Stories | PraeWorks", "d": "Anonymised Shopify case studies and measurable results from PraeWorks."}, "/services": {"t": "Services | PraeWorks", "d": "Shopify, design, development, growth, AI agents and SaaS services from PraeWorks."}, "/work": {"t": "Clients | PraeWorks", "d": "Ecommerce brands and agencies supported by PraeWorks across the UK, US, UAE, India and Europe."}, "/process": {"t": "Process | PraeWorks", "d": "PraeWorks delivery process: discovery, scope, design, build, review and handover."}, "/about": {"t": "About | PraeWorks", "d": "PraeWorks is a remote-first Shopify, design and digital growth studio founded in 2020."}, "/faq": {"t": "FAQ | PraeWorks", "d": "Answers to common questions about working with PraeWorks."}, "/contact": {"t": "Contact | PraeWorks", "d": "Start a Shopify, design, growth, AI agent or SaaS project with PraeWorks."}, "/blog": {"t": "Journal | PraeWorks", "d": "Shopify, design and digital growth insights from PraeWorks."}, "/blog/shopify-product-page-conversion": {"t": "Shopify Product Page Optimisation: 0.34% to 1.14% Conversion", "d": "Four Shopify product page changes (variant split, size chart, payment snippets, consistent layout) that lifted one store’s conversion rate by 235%."}};
+const $1=(s,r=document)=>r.querySelector(s);
+const escHtml=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROUTES={"/": {"t": "PraeWorks | Shopify, Design & Growth Agency for Global Brands", "d": "Remote-first Shopify, web design and growth studio. Ecommerce builds, SEO, AI agents and SaaS for brands in the UK, US, UAE and Europe."}, "/stories": {"t": "Client Stories | PraeWorks", "d": "Anonymised Shopify case studies and measurable results from PraeWorks."}, "/services": {"t": "Services | PraeWorks", "d": "Shopify, design, development, growth, AI agents and SaaS services from PraeWorks."}, "/work": {"t": "Clients | PraeWorks", "d": "Ecommerce brands and agencies supported by PraeWorks across the UK, US, UAE, India and Europe."}, "/process": {"t": "Process | PraeWorks", "d": "PraeWorks delivery process: discovery, scope, design, build, review and handover."}, "/about": {"t": "About | PraeWorks", "d": "PraeWorks is a remote-first Shopify, design and digital growth studio founded in 2020."}, "/faq": {"t": "FAQ | PraeWorks", "d": "Answers to common questions about working with PraeWorks."}, "/contact": {"t": "Contact | PraeWorks", "d": "Start a Shopify, design, growth, AI agent or SaaS project with PraeWorks."}, "/blog": {"t": "Journal | PraeWorks", "d": "Shopify, design and digital growth insights from PraeWorks."}, "/blog-article": {"t": "Journal | PraeWorks", "d": "Shopify, design and digital growth insights from PraeWorks."}};
+
+/* ---------------- shared state ---------------- */
+const state = {
+  settings: {
+    services: ['Brand identity','Ecommerce store','Website','Performance marketing','SEO','AI agents','SaaS product','White-label support','Others'],
+    min_services: 3,
+    contact_email: 'info@praeworks.com',
+    based_in: 'Jaipur, India · working internationally',
+    response_time: 'Within 24 hours'
+  }
+};
+
+async function loadSettings() {
+  try {
+    const res = await fetch('/api/settings.php', { headers: { Accept: 'application/json' } });
+    if (!res.ok) return;
+    const json = await res.json();
+    if (json && json.ok) {
+      state.settings = { ...state.settings, ...json };
+      if (!Array.isArray(state.settings.services) || !state.settings.services.length) {
+        state.settings.services = ['Brand identity','Ecommerce store','Website','Performance marketing','SEO','AI agents','SaaS product','White-label support','Others'];
+      }
+      state.settings.min_services = Math.max(1, parseInt(state.settings.min_services, 10) || 3);
+    }
+  } catch (e) { /* keep defaults */ }
+}
+
+/* ---------------- unified lead form ---------------- */
+function renderForms() {
+  const tpl = $1('#lead-form-tpl');
+  if (!tpl) return;
+  $('[data-lead-form]').forEach((slot) => {
+    if (slot.dataset.ready) return;
+    slot.appendChild(tpl.content.cloneNode(true));
+    const form = $1('form', slot);
+    const opts = $1('[data-service-options]', form);
+    state.settings.services.forEach((name, index, list) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.textContent = name;
+      chip.dataset.service = name;
+      chip.setAttribute('aria-pressed', 'false');
+      // The last configured option is the "type it yourself" option.
+      if (index === list.length - 1) chip.dataset.others = '1';
+      opts.appendChild(chip);
+    });
+    $1('[data-min-services]', form).textContent = state.settings.min_services;
+    slot.dataset.ready = '1';
+  });
+}
+
+function updateInfo() {
+  $('.info').forEach((info) => {
+    $('div', info).forEach((row) => {
+      const label = row.querySelector('span')?.textContent.trim();
+      const value = row.querySelector('b');
+      if (!value) return;
+      if (label === 'Email') value.textContent = state.settings.contact_email;
+      else if (label === 'Based in') value.textContent = state.settings.based_in;
+      else if (label === 'Response') value.textContent = state.settings.response_time;
+    });
+  });
+}
+
+function selectedServices(form) {
+  return $('.ch button.on', form).map((b) => b.dataset.service);
+}
+
+function clearErrors(form) {
+  $('.fe', form).forEach((el) => (el.textContent = ''));
+  $('[aria-invalid]', form).forEach((el) => el.removeAttribute('aria-invalid'));
+}
+
+function setError(form, field, message) {
+  const slot = form.querySelector(`[data-error="${field}"]`);
+  if (slot) slot.textContent = message;
+  const input = form.elements[field];
+  if (input) input.setAttribute('aria-invalid', 'true');
+}
+
+function validateLead(form) {
+  clearErrors(form);
+  const errors = {};
+  const name = form.elements.name.value.trim();
+  const email = form.elements.email.value.trim();
+  const details = form.elements.project_details.value.trim();
+  const services = selectedServices(form);
+  const other = form.elements.other_service.value.trim();
+
+  if (!name) errors.name = 'Please enter your name.';
+  else if (name.length < 2) errors.name = 'Please enter at least 2 characters.';
+
+  if (!email) errors.email = 'Please enter your email address.';
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Please enter a valid email address.';
+
+  if (services.length < state.settings.min_services) {
+    errors.services = `Please choose at least ${state.settings.min_services} services.`;
+  }
+  const otherLabel = state.settings.services[state.settings.services.length - 1] || 'Others';
+  if (services.includes(otherLabel) && !other) {
+    errors.other_service = 'Please tell us which other service you need.';
+  }
+
+  if (!details) errors.project_details = 'Please tell us a little about the project.';
+  else if (details.length < 10) errors.project_details = 'Please add a little more detail (at least 10 characters).';
+
+  return {
+    errors,
+    values: {
+      name,
+      company: form.elements.company.value.trim(),
+      email,
+      services,
+      other_service: other,
+      project_details: details,
+      website: form.elements.website.value
+    }
+  };
+}
+
+function mailtoUrl(values) {
+  const otherLabel = state.settings.services[state.settings.services.length - 1] || 'Others';
+  const services = values.services.filter((s) => s !== otherLabel);
+  if (values.other_service) services.push(otherLabel + ': ' + values.other_service);
+  else if (values.services.includes(otherLabel)) services.push(otherLabel);
+  const body = `Name: ${values.name}\nCompany: ${values.company}\nEmail: ${values.email}\nNeed: ${services.join(', ')}\n\n${values.project_details}`;
+  return `mailto:${state.settings.contact_email}?subject=${encodeURIComponent('Project brief from ' + values.name)}&body=${encodeURIComponent(body)}`;
+}
+
+/* ---------------- blog ---------------- */
+async function fetchJSON(url) {
+  const res = await fetch(url, { headers: { Accept: 'application/json' } });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+
+function fmtDate(value) {
+  if (!value) return '';
+  const date = new Date(String(value).replace(' ', 'T'));
+  return isNaN(date) ? '' : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function postCard(post) {
+  return `<a class="card" href="#/blog/${encodeURIComponent(post.slug)}" style="text-decoration:none;display:block">
+    <span class="n">${escHtml(post.category || 'Journal')}</span>
+    <h3>${escHtml(post.title)}</h3>
+    <p>${escHtml(post.excerpt || '')}</p>
+  </a>`;
+}
+
+async function loadHomeJournal() {
+  const box = $1('#home-journal');
+  if (!box) return;
+  try {
+    const json = await fetchJSON('/api/blog.php?action=list&limit=3');
+    box.innerHTML = (json.posts || []).map(postCard).join('');
+  } catch (e) {
+    box.innerHTML = '';
+  }
+}
+
+async function loadBlogList() {
+  const box = $1('#blog-list');
+  if (!box) return;
+  box.innerHTML = '<p class="meta">Loading articles&hellip;</p>';
+  try {
+    const json = await fetchJSON('/api/blog.php?action=list');
+    box.innerHTML = (json.posts || []).length
+      ? json.posts.map(postCard).join('')
+      : '<p class="meta">No articles published yet.</p>';
+  } catch (e) {
+    box.innerHTML = '<p class="meta">Articles could not be loaded right now.</p>';
+  }
+}
+
+async function loadArticle(slug) {
+  const box = $1('#article-body');
+  if (!box) return;
+  box.innerHTML = '<p class="meta">Loading article&hellip;</p>';
+  try {
+    const json = await fetchJSON('/api/blog.php?action=post&slug=' + encodeURIComponent(slug));
+    const post = json.post;
+    const words = (post.content || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+    const minutes = Math.max(1, Math.round(words / 200));
+    document.title = (post.meta_title || post.title) + ' | PraeWorks';
+    md.content = post.meta_description || post.excerpt || '';
+    box.innerHTML = `<p class="crumb"><a href="#/">Home</a> / <a href="#/blog">Journal</a></p>
+      <span class="lbl">${escHtml(post.category || 'Journal')}</span>
+      <h1>${escHtml(post.title)}</h1>
+      <p class="meta">By the PraeWorks team &middot; <time datetime="${escHtml(String(post.published_at || '').slice(0, 10))}">${escHtml(fmtDate(post.published_at))}</time> &middot; ${minutes} min read</p>
+      ${post.cover_image ? `<img src="${escHtml(post.cover_image)}" alt="" style="width:100%;margin:8px 0 24px">` : ''}
+      ${post.content}
+      <div class="box"><h2>Want this for your store?</h2><p>We work with ecommerce brands and agencies in the UK, US, UAE and Europe. Tell us about your store and we&rsquo;ll reply within 24 hours.</p><a class="btn" href="#/contact">Start a project &rarr;</a></div>`;
+  } catch (e) {
+    box.innerHTML = '<p class="crumb"><a href="#/blog">&larr; Back to Journal</a></p><h1>Article not found</h1><p class="meta">This article may have been moved or unpublished.</p>';
+  }
+}
+
+/* ---------------- motion / counters ---------------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 $('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+'ms';io.observe(el)});
 let ly=0;const nav=document.getElementById('nav');
@@ -495,6 +937,15 @@ addEventListener('scroll',()=>{document.getElementById('bar').style.width=(scrol
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,t=+el.dataset.c,t0=performance.now();
  (function f(n){const k=Math.min(1,(n-t0)/1400),v=Math.round(t*(1-Math.pow(1-k,3)));el.textContent=el.dataset.p+v+el.dataset.s;if(k<1)requestAnimationFrame(f)})(t0);cio.unobserve(el)}),{threshold:.6});
 $('[data-c]').forEach(el=>cio.observe(el));
+
+/* chapter rail */
+const chapter=$1('.chapter'),chN=$1('[data-ch-n]',chapter||document),chT=$1('[data-ch-t]',chapter||document);
+if(chapter&&chN&&chT&&'IntersectionObserver' in window){
+ const cho=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const raw=(e.target.querySelector('.lbl,.why-eyebrow')?.textContent||'').trim();const m=raw.match(/^(\d+)\s*\/\s*(.+)$/);chN.textContent=m?m[1]:'—';chT.textContent=m?m[2]:raw})},{rootMargin:'-32% 0px -58% 0px'});
+ $('.view[data-route="/"] section').forEach(s=>cho.observe(s));
+}
+
+/* ---------------- interactions ---------------- */
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const fq=b.closest('.fq');
@@ -502,47 +953,87 @@ document.addEventListener('click',e=>{
  if(b.classList.contains('tg2')){b.classList.toggle('open');return}
  const tabs=b.closest('.tabs');
  if(tabs){$('button',tabs).forEach(x=>x.classList.remove('on'));b.classList.add('on');$('div',tabs.nextElementSibling).forEach(t=>{if(t.dataset.d)t.classList.toggle('off',b.dataset.f!=='all'&&t.dataset.d!==b.dataset.f)});return}
- if(b.closest('.ch')){b.classList.toggle('on');if(b.dataset.o&&b.classList.contains('on'))b.closest('label').querySelector('.oth').focus()}
+ const chip=b.closest('.ch');
+ if(chip){
+   const on=b.classList.toggle('on');
+   b.setAttribute('aria-pressed',String(on));
+   const form=b.closest('form');
+   if(form&&b.dataset.others){
+     const other=form.elements.other_service;
+     other.hidden=!on;
+     if(on)other.focus();else other.value='';
+   }
+ }
 });
-function briefUrl(f){const t=f.o.value.trim(),s=$('.ch .on',f).map(b=>b.textContent).filter(x=>x!=='Others');
- if(t)s.push('Others: '+t);else if($('.ch [data-o].on',f).length)s.push('Others');
- const body=`Name: ${f.n.value}\nCompany: ${f.c.value}\nEmail: ${f.e.value}\nNeed: ${s.join(', ')}\n\n${f.m.value}`;
- return `mailto:info@praeworks.com?subject=${encodeURIComponent('Project brief from '+f.n.value)}&body=${encodeURIComponent(body)}`}
-/* enquiry form: save to database + email via Netlify function, mailto fallback */
-function briefData(f){const t=f.o.value.trim(),s=$('.ch .on',f).map(b=>b.textContent).filter(x=>x!=='Others');
- if(t)s.push('Others: '+t);else if($('.ch [data-o].on',f).length)s.push('Others');
- return{name:f.n.value.trim(),company:f.c.value.trim(),email:f.e.value.trim(),need:s.join(', '),message:f.m.value.trim(),website:(f.website&&f.website.value)||''}}
-document.querySelectorAll('form').forEach(f=>{
- const h=document.createElement('input');h.type='text';h.name='website';h.tabIndex=-1;h.autocomplete='off';h.setAttribute('aria-hidden','true');h.className='hp';f.insertBefore(h,f.firstChild);
- const st=document.createElement('p');st.className='fst';st.setAttribute('role','status');st.setAttribute('aria-live','polite');f.appendChild(st)});
+
 document.addEventListener('submit',async e=>{
- e.preventDefault();const f=e.target,btn=f.querySelector('[type=submit]'),st=f.querySelector('.fst'),label=btn.innerHTML;
- btn.disabled=true;btn.textContent='Sending…';st.className='fst';st.textContent='';
+ const form=e.target.closest('form.lead-form');
+ if(!form)return;
+ e.preventDefault();
+ const {errors,values}=validateLead(form);
+ const status=form.querySelector('.fst');
+ status.className='fst';status.textContent='';
+ if(Object.keys(errors).length){
+   Object.entries(errors).forEach(([field,message])=>setError(form,field,message));
+   status.className='fst err';
+   status.textContent='Please check the highlighted fields.';
+   const first=form.querySelector('[aria-invalid="true"]');
+   if(first)first.focus();
+   return;
+ }
+ const btn=form.querySelector('[type=submit]');
+ const label=btn.innerHTML;
+ btn.disabled=true;btn.textContent='Sending…';
  try{
-  const r=await fetch('/.netlify/functions/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(briefData(f))});
-  if(r.status===400){const j=await r.json().catch(()=>({}));st.className='fst err';st.textContent=j.error||'Please check your name and email address.';return}
-  if(!r.ok)throw new Error('server '+r.status);
-  f.reset();$('.ch .on',f).forEach(b=>b.classList.remove('on'));
-  st.className='fst ok';st.textContent='Thank you! Your brief has been sent. We will reply within one working day.';
+   const res=await fetch('/api/contact.php',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(values)});
+   const json=await res.json().catch(()=>({}));
+   if(res.status===422){
+     Object.entries(json.errors||{}).forEach(([field,message])=>setError(form,field,message));
+     status.className='fst err';status.textContent=json.error||'Please check the highlighted fields.';
+     return;
+   }
+   if(!res.ok)throw new Error(json.error||('server '+res.status));
+   form.reset();
+   $('.ch button.on',form).forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false')});
+   const other=form.elements.other_service;other.hidden=true;other.value='';
+   status.className='fst ok';status.textContent=json.message||'Thank you! Your brief has been sent.';
  }catch(err){
-  st.className='fst err';st.textContent='We could not send it online, so we are opening your email app instead.';
-  setTimeout(()=>{location.href=briefUrl(f)},900);
- }finally{btn.disabled=false;btn.innerHTML=label}
+   status.className='fst err';status.textContent='We could not send it online, so we are opening your email app instead.';
+   setTimeout(()=>{location.href=mailtoUrl(values)},900);
+ }finally{
+   btn.disabled=false;btn.innerHTML=label;
+ }
 });
+
 /* FAQ schema from the FAQ view */
 const fqv=document.querySelector('[data-route="/faq"] .fq');
 if(fqv){const sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":$(':scope > div',fqv).map(d=>({"@type":"Question","name":d.querySelector('button').textContent,"acceptedAnswer":{"@type":"Answer","text":d.querySelector('p').textContent}}))});document.head.appendChild(sc)}
-/* router */
+
+/* ---------------- router ---------------- */
 const md=document.querySelector('meta[name=description]');
 function route(){
  let r=location.hash.replace(/^#/,'')||'/';if(r.length>1)r=r.replace(/\/$/,'');
+ let slug=null;
+ if(r.startsWith('/blog/')&&r!=='/blog'){slug=decodeURIComponent(r.slice(6));r='/blog-article'}
  if(!ROUTES[r])r='/';
  $('.view').forEach(v=>v.classList.toggle('on',v.dataset.route===r));
+ if(chapter)chapter.classList.toggle('show',r==='/');
  const k=ROUTES[r];document.title=k.t;md.content=k.d;
- $('nav ul a').forEach(a=>{const h=a.getAttribute('href').slice(1);a.toggleAttribute('aria-current',r===h||(h==='/blog'&&r.startsWith('/blog')));if(a.hasAttribute('aria-current'))a.setAttribute('aria-current','page')});
+ $('nav ul a').forEach(a=>{const h=a.getAttribute('href').slice(1);const cur=r===h||(h==='/blog'&&r==='/blog-article');a.toggleAttribute('aria-current',cur);if(cur)a.setAttribute('aria-current','page')});
  scrollTo(0,0);ly=0;nav.classList.remove('hide');setTimeout(sp,0);
+ if(r==='/blog')loadBlogList();
+ if(r==='/blog-article'&&slug)loadArticle(slug);
 }
-addEventListener('hashchange',route);route();
+
+/* ---------------- boot ---------------- */
+(async function init(){
+ await loadSettings();
+ renderForms();
+ updateInfo();
+ addEventListener('hashchange',route);
+ route();
+ loadHomeJournal();
+})();
 </script>
 </body>
 </html>

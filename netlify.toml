@@ -1,3 +1,23 @@
 [build]
   publish = "public"
   functions = "netlify/functions"
+
+# The frontend always calls /api/*.php. Locally Herd executes the PHP files;
+# on Netlify these redirects hand the same paths to the Node functions.
+[[redirects]]
+  from = "/api/contact.php"
+  to = "/.netlify/functions/enquiry"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/settings.php"
+  to = "/.netlify/functions/enquiry"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/blog.php"
+  to = "/.netlify/functions/blog"
+  status = 200
+  force = true
